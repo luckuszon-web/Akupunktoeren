@@ -33,7 +33,7 @@ edu_items = "\n".join(
 body = f'''  <section class="section">
     <div class="container article">
       <h2>Charlotte Kuszons baggrund</h2>
-      <p>Charlotte Kuszon har praktiseret akupunktur og holistisk behandling siden 1998. Bag klinikken ligger mere end tre årtiers løbende efteruddannelse inden for traditionel kinesisk akupunktur, posturologi, øreakupunktur, zoneterapi og en lang række beslægtede behandlingsformer – se den fulde uddannelseshistorik nedenfor.</p>
+      <p>Charlotte Kuszon har praktiseret akupunktur og holistisk behandling i mere end 40 år. Bag klinikken ligger mere end 40 års løbende efteruddannelse inden for traditionel kinesisk akupunktur, posturologi, øreakupunktur, zoneterapi og en lang række beslægtede behandlingsformer – se den fulde uddannelseshistorik nedenfor.</p>
 
       <h3>Uddannelse og kurser</h3>
       <ul class="price-list" style="margin-bottom:2rem;">

@@ -25,8 +25,8 @@ referencer_body = f'''  <section class="section">
       <div class="stat-grid" style="grid-template-columns:repeat(3,1fr); margin-bottom:2.5rem;">
         <div class="stat-card">
           <div class="feature-icon">{icon("check")}</div>
-          <h3>Siden 1998</h3>
-          <p>Mangeårig erfaring med akupunktur og holistisk behandling.</p>
+          <h3>Erfaren akupunktør</h3>
+          <p>40 års erfaring med akupunktur og holistisk behandling.</p>
         </div>
         <div class="stat-card">
           <div class="feature-icon">{icon("check")}</div>
@@ -36,7 +36,7 @@ referencer_body = f'''  <section class="section">
         <div class="stat-card">
           <div class="feature-icon">{icon("check")}</div>
           <h3>Bred uddannelse</h3>
-          <p>Løbende efteruddannelse gennem mere end 30 år.</p>
+          <p>Løbende efteruddannelse gennem mere end 40 år.</p>
         </div>
       </div>
       <p>Har du selv haft en god oplevelse hos mig, hører jeg meget gerne fra dig – ring eller skriv, så kan din historie komme med her.</p>
