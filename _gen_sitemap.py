@@ -4,8 +4,13 @@
 noindex status changes. Excludes pages marked noindex in their own
 _gen_*.py page() call (thin/utility pages: ydelse, reference,
 tak-for-din-henvendelse). When a new blog post is published via
-_gen_blog.py, add its slug here too, as "blog/<slug>"."""
-import os
+_gen_blog.py, add its slug here too, as "blog/<slug>".
+
+lastmod is derived automatically from each page's own git history
+(the date of its last commit) — not hand-maintained, so it never
+goes stale. Run this *after* committing a page's changes, not before,
+so the date reflects the commit that's actually landing."""
+import datetime, os, subprocess
 from _generate import SITE_URL, ROOT
 
 # Keep in sync with the noindex=True pages in _gen_misc1.py / _gen_misc2.py.
@@ -36,12 +41,28 @@ SLUGS = [
     "tinnitus",
 ]
 
-# Homepage lastmod: update manually when the homepage content changes.
-HOMEPAGE_LASTMOD = "2026-10-21"
+
+def lastmod_for(slug):
+    rel_path = f"{slug}/index.html" if slug else "index.html"
+    abs_path = os.path.join(ROOT, rel_path)
+    try:
+        out = subprocess.run(
+            ["git", "log", "-1", "--format=%ad", "--date=format:%Y-%m-%d", "--", rel_path],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        ).stdout.strip()
+    except subprocess.CalledProcessError:
+        out = ""
+    if out:
+        return out
+    # Untracked/new file: fall back to its mtime, else today.
+    if os.path.exists(abs_path):
+        return datetime.date.fromtimestamp(os.path.getmtime(abs_path)).isoformat()
+    return datetime.date.today().isoformat()
+
 
 urls = "\n".join(
-    f"  <url><loc>{SITE_URL}/</loc><lastmod>{HOMEPAGE_LASTMOD}</lastmod></url>" if not slug
-    else f"  <url><loc>{SITE_URL}/{slug}/</loc></url>"
+    f"  <url><loc>{SITE_URL}/{slug}/</loc><lastmod>{lastmod_for(slug)}</lastmod></url>" if slug
+    else f"  <url><loc>{SITE_URL}/</loc><lastmod>{lastmod_for(slug)}</lastmod></url>"
     for slug in SLUGS
 )
 
